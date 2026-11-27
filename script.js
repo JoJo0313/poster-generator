@@ -7,6 +7,11 @@ const brandInput = document.getElementById("brand");
 const categoryInput = document.getElementById("category");
 const titleInput = document.getElementById("title");
 const contentInput = document.getElementById("content");
+const templateInput = document.getElementById("template");
+
+const backgroundImage = new Image();
+
+backgroundImage.onload = drawPoster;
 
 
 function wrapText(text, maxWidth) {
@@ -48,6 +53,13 @@ function drawPoster() {
     ctx.fillStyle = backgroundInput.value;
     backgroundInput.addEventListener("change", drawPoster);
     ctx.fillRect(0, 0, 1080, 1440);
+    if (
+    templateInput.value !== "" &&
+    backgroundImage.complete &&
+    backgroundImage.naturalWidth > 0
+) {
+    ctx.drawImage(backgroundImage, 0, 0, 1080, 1440);
+}
 
     // 2. 绘制账号名称
     ctx.fillStyle = "#63352C";
@@ -176,3 +188,13 @@ for (const input of inputs) {
 }
 
 drawPoster();
+
+templateInput.addEventListener("change", function () {
+
+    if (templateInput.value === "") {
+        drawPoster();
+    } else {
+        backgroundImage.src = templateInput.value;
+    }
+
+});
