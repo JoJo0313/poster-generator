@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文字海报生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>文字海报生成器</h1>
+
+    <div class="editor">
+
+        <label>账号名称</label>
+        <input id="brand" type="text" value="静心读书">
+
+        <label>文章分类</label>
+        <input id="category" type="text" value="认知 | 成长">
+
+        <label>文章标题</label>
+        <input id="title" type="text" placeholder="请输入标题">
+
+        <label>文章正文</label>
+        <textarea id="content" placeholder="请粘贴文章内容"></textarea>
+
+        <label>背景颜色</label>
+        
+        <select id="background">
+            <option value="#F8F6F1">米白色</option>
+            <option value="#FFFFFF">纯白色</option>
+            <option value="#EDE4D3">复古纸张</option>
+            <option value="#E5E5E5">浅灰色</option>
+        </select>
+        
+        <label>正文字号</label>
+        <input id="fontSize" type="range" min="24" max="60" value="48">
+        <button id="download">保存图片</button>
+
+    </div>
+
+    <div class="preview">
+        <canvas id="poster" width="1080" height="1440"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
